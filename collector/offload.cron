@@ -1,0 +1,5 @@
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+*/30 * * * * /usr/bin/flock -n /tmp/offload.lock $HOME/offload.sh
+*/15 * * * * find $HOME/hl/data/replica_cmds $HOME/hl/data/evm_block_and_receipts -type f -mmin +10 -delete 2>/dev/null
+*/30 * * * * find $HOME/hl/data/periodic_abci_states -type f -mmin +180 -delete 2>/dev/null
+5 0 * * * f=$(find $HOME/hl/data/periodic_abci_states -name '*.rmp' | sort | tail -1); [ -n "$f" ] && gcloud storage cp "$f" gs://YOUR_BUCKET/snapshots/$(date -u +\%Y\%m\%d).rmp 2>>$HOME/offload.log

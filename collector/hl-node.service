@@ -1,0 +1,14 @@
+[Unit]
+Description=Hyperliquid non-validating node (hl-visor)
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=hlnode
+WorkingDirectory=/home/hlnode
+ExecStart=/home/hlnode/hl-visor run-non-validator --write-order-statuses --write-raw-book-diffs --write-fills --write-misc-events --stream-with-block-info --disable-output-file-buffering
+Restart=always
+RestartSec=10
+LimitNOFILE=65536
+[Install]
+WantedBy=multi-user.target
